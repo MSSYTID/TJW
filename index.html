@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Uluwatu Road — Traffic Jam Awareness</title>
+
 <style>
 :root{
   --accent:#0b74de;
@@ -60,10 +61,6 @@ button.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11
 /* footer */
 footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
 
-/* admin modal */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;z-index:9998}
-.admin-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:18px;width:92%;max-width:800px;max-height:80%;overflow:auto;box-shadow:0 30px 80px rgba(2,6,23,0.25);display:none;z-index:9999}
-
 /* VISITOR COUNTER */
 #visitor-counter{
   position:fixed;
@@ -80,160 +77,50 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
 }
 </style>
 </head>
+
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="logo">UJ</div>
-      <div>
-        <h1>Uluwatu Road — Traffic Jam Awareness</h1>
-        <p class="lead">Interactive demo: causes, solutions, tips, mini-quiz, and community feedback.</p>
-      </div>
-    </header>
+<div class="container">
 
-    <main>
-      <div>
-        <section class="card">
-          <h2>About Uluwatu Road</h2>
-          <p class="small">Uluwatu Road connects beaches, temples and tourist spots in southern Bali. High season sees many rental cars, scooters, shuttles and delivery vehicles sharing narrow roads which causes frequent jams.</p>
-          <div style="height:10px"></div>
-          <div class="facts">
-            <div class="fact"><strong>Landmarks</strong><div class="muted">Uluwatu Temple, Padang Padang, Suluban Beach — increase local traffic.</div></div>
-            <div class="fact"><strong>Tourism</strong><div class="muted">Weekend peaks and holiday surges double traffic volume.</div></div>
-          </div>
-        </section>
-
-        <section class="card" style="margin-top:12px">
-          <h2>Traffic Flow Simulator</h2>
-          <p class="muted">Adjust vehicle count to see estimated speed and delay.</p>
-          <div class="road-visual" aria-hidden>
-            <div class="lane" id="lane"></div>
-          </div>
-          <div style="height:10px"></div>
-          <div class="controls">
-            <button id="addBtn">+ Add Cars</button>
-            <button id="reduceBtn" class="ghost">- Reduce Cars</button>
-            <button id="resetBtn" class="ghost">Reset</button>
-            <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="touristMode"> <span class="small">Tourist Mode</span></label>
-          </div>
-          <div style="height:10px"></div>
-          <div class="status">
-            <strong>Road condition: <span id="cond">Smooth</span></strong>
-            <div class="muted">Avg speed: <span id="speed">60</span> km/h • Delay: <span id="delay">0</span> min • Vehicles: <span id="count">6</span></div>
-          </div>
-        </section>
-
-        <section class="card" style="margin-top:12px">
-          <h2>Causes & Problems</h2>
-          <ul>
-            <li>Narrow or winding road sections</li>
-            <li>Illegal roadside parking</li>
-            <li>High single-occupancy vehicles & rental scooters</li>
-            <li>Delivery vehicles during peak hours</li>
-            <li>Limited public transport</li>
-          </ul>
-        </section>
-
-        <section class="card" style="margin-top:12px">
-          <h2>Solutions & Tips for Drivers</h2>
-          <ul>
-            <li>Use shuttle services and carpool</li>
-            <li>Park in designated areas; avoid illegal stops</li>
-            <li>Avoid sudden braking; keep steady speed</li>
-            <li>Plan trips outside peak hours</li>
-            <li>Support local rules for scheduled deliveries</li>
-          </ul>
-        </section>
-
-        <section class="card" style="margin-top:12px">
-          <h2>Mini Quiz</h2>
-          <div class="quiz">
-            <p class="muted">Quick check — pick the best answers.</p>
-            <p><strong>1.</strong> What helps reduce congestion?</p>
-            <label class="option"><input type="radio" name="q1" value="shuttle"> Shuttle buses</label><br>
-            <label class="option"><input type="radio" name="q1" value="parking"> More roadside parking</label>
-
-            <p style="margin-top:8px"><strong>2.</strong> What causes lane reduction?</p>
-            <label class="option"><input type="radio" name="q2" value="illegal"> Illegal roadside parking</label><br>
-            <label class="option"><input type="radio" name="q2" value="sidewalk"> Wider sidewalks</label>
-
-            <div style="height:8px"></div>
-            <button id="quizBtn">Submit</button>
-            <p id="quizResult" class="small" style="font-weight:600;margin-top:8px"></p>
-          </div>
-        </section>
-
-        <section class="card" style="margin-top:12px">
-          <h2>Feedback & Reports</h2>
-          <p class="muted">Send a report about current road conditions. Reports are stored locally on your device.</p>
-          <form id="feedbackForm">
-            <label class="small">Name (optional)</label><br>
-            <input id="fbName" type="text" placeholder="Your name"><br><br>
-            <label class="small">Report</label><br>
-            <textarea id="fbText" rows="3" placeholder="e.g., heavy congestion near Padang Padang at 5 PM" required style="width:100%"></textarea><br><br>
-            <button type="submit">Submit Report</button>
-          </form>
-
-          <div style="height:10px"></div>
-          <strong class="small">Recent reports (local)</strong>
-          <div class="ideas-list" id="reports"></div>
-        </section>
-      </div>
-
-      <aside>
-        <div class="card">
-          <h2>Quick Tips</h2>
-          <ul>
-            <li>Travel before 7 AM or after 7 PM when possible</li>
-            <li>Use shared transport & designated parking</li>
-          </ul>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h2>Community Ideas</h2>
-          <p class="muted small">Share ideas — stored locally.</p>
-          <input id="ideaText" placeholder="Suggest an idea..." style="width:100%"><div style="height:8px"></div>
-          <button id="addIdea">Add Idea</button>
-          <div style="height:8px"></div>
-          <div class="ideas-list" id="ideas"></div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h2>Simulator Summary</h2>
-          <div class="status">
-            <strong id="sumCond">Smooth</strong>
-            <div class="muted">Avg speed: <span id="sumSpeed">60</span> km/h • Delay: <span id="sumDelay">0</span> min • Vehicles: <span id="sumCount">6</span></div>
-          </div>
-        </div>
-      </aside>
-    </main>
-
-    <footer>
-      &copy; 2025 Uluwatu Road Traffic Project — use this demo to learn and collect ideas.
-    </footer>
+<header class="header">
+  <div class="logo">UJ</div>
+  <div>
+    <h1>Uluwatu Road — Traffic Jam Awareness</h1>
+    <p class="lead">Interactive demo: causes, solutions, tips, mini-quiz, and community feedback.</p>
   </div>
+</header>
 
-  <!-- VISITOR COUNTER -->
-  <div id="visitor-counter">
-    👀 Visitors: <span id="visits">Loading...</span>
-  </div>
+<main>
+<div>
+<section class="card">
+<h2>About Uluwatu Road</h2>
+<p>Uluwatu Road connects beaches, temples and tourist spots in southern Bali. High season causes frequent traffic jams.</p>
+</section>
+</div>
+</main>
+
+<footer>
+© 2025 Uluwatu Road Traffic Project
+</footer>
+
+</div>
+
+<!-- VISITOR COUNTER -->
+<div id="visitor-counter">
+👀 Visitors: <span id="visits">0</span>
+</div>
 
 <script>
-/* VISITOR COUNTER (PUBLIC) */
-fetch("https://api.countapi.xyz/hit/uluwatu-road-traffic/visits")
+/* VISITOR COUNTER – PUBLIC & RELIABLE */
+fetch("https://api.countapi.xyz/update/uluwatu-road-traffic/visits?amount=1")
   .then(res => res.json())
   .then(data => {
     document.getElementById("visits").textContent = data.value;
   })
   .catch(() => {
-    document.getElementById("visits").textContent = "—";
+    document.getElementById("visits").textContent = "0";
   });
 </script>
 
-<script>
-/* ORIGINAL JS — UNCHANGED */
-const ADMIN_PASSWORD = 'aronpintar2011';
-const ADMIN_SHORTCUT = {ctrl:true, shift:true, key:'A'};
-// (rest of original JS kept as-is in the previous message)
-</script>
 </body>
 </html>
+
